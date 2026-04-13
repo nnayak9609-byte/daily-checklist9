@@ -1,0 +1,90 @@
+/* style.css - Exact PDF Replica Layout */
+
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f2f5; /* Light grey background to make the "page" pop */
+    font-family: "Times New Roman", Times, serif; /* Matches standard document formatting */
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    color: #000;
+}
+
+/* Page Container - Replicates an A4 Sheet */
+.pdf-page {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 800px;
+    min-height: 1000px;
+    padding: 50px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid #ccc;
+}
+
+/* Headers */
+h1 {
+    text-align: center;
+    font-size: 24pt;
+    text-decoration: underline;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 14pt;
+    margin-top: 25px;
+    margin-bottom: 8px;
+    border-bottom: 1.5px solid #000;
+    padding-bottom: 3px;
+}
+
+/* Table Styling - Exact Match to PDF Grid */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    table-layout: fixed; /* Ensures consistent column widths */
+}
+
+th, td {
+    border: 1px solid #000; /* Sharp black borders like the PDF */
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 11pt;
+    word-wrap: break-word;
+}
+
+th {
+    background-color: #f2f2f2; /* Light grey header background */
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+/* Specific Column Widths */
+th:nth-child(1), td:nth-child(1) { width: 30%; } /* Session */
+th:nth-child(2), td:nth-child(2) { width: 40%; } /* Time Block */
+th:nth-child(3), td:nth-child(3) { width: 15%; } /* Duration */
+th:nth-child(4), td:nth-child(4) { width: 15%; text-align: center; } /* Done/D */
+
+/* Footer Note */
+.footer-note {
+    text-align: right;
+    margin-top: 50px;
+    font-size: 10pt;
+    font-style: italic;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+/* Print Optimization */
+@media print {
+    body { background: none; padding: 0; }
+    .pdf-page { box-shadow: none; border: none; width: 100%; padding: 0; }
+    table { page-break-inside: avoid; }
+}
